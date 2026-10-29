@@ -105,4 +105,6 @@ ggplot(data = data_heatwaves,
   stat_summary(geom = "line", fun = "median") +
   #stat_summary(geom = "linerange)
   facet_wrap(~fishery, ncol = 2)
+
+
 _
