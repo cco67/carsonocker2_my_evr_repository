@@ -100,7 +100,22 @@ ggplot() +
 
 
 ## Almost last step ------------------------------------------------------------
+#Exercise 3 Building your own sf object
 
+data("data_milton")
+
+head(data_milton, 10)
+
+milton_sf <-st_as_sf(x = data_milton,
+                     coords = c("lat", "lon"),
+                     crs = 4326)
+
+mapview(milton_sf)
+
+#Plot is using base plot() or ggplot()
+ggplot() +
+  geom_sf(data = FL_counties) +
+  geom_sf(data = milton_sf)
 # EXPORT #######################################################################
 
 ## The final step --------------------------------------------------------------
