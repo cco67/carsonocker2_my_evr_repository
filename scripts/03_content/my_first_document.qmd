@@ -1,0 +1,59 @@
+---
+title: "A Presentaion About FL Hurricanes"
+subtitle: "A bried analysis"
+author: "Carson Ocker"
+institute: "University of Miami"
+format:
+  pdf:
+    echo: false
+    message: false
+    warning: false
+    
+
+---
+
+Intro + Objectives
+Hurricanes affect the FL peninsula almost every year
+Our goal is to identify the county that has been hit the most frequently (2022-2024)
+Methods
+Combine hurricane track data (vector) and county data (vector)
+Count number intersections per county
+Find the most hit county
+
+```{r}
+# Load packages
+library(tidyverse)
+library(here)
+library(sf)
+library(mapview)
+```
+
+You can add options to executable code like this
+
+```{r}
+mapviewOptions(basemaps = "Esri.WorldGrayCanvas")
+# Load data
+data("data_hurricanes")
+FL_counties <- read_sf(here("data/raw/Florida_County_Boundaries_with_FDOT_Districts_-801746881308969010.gpkg")) |> 
+  janitor::clean_names() |> 
+  st_set_geometry("geometry") |> 
+  select(county_name = name,
+         county_fips = first_fips)
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```{r}
+# Find n storms per county
+county_hur <- st_join(FL_counties, data_hurricanes) |> 
+  group_by(county_name, county_fips) |> 
+  summarize(n_storms = n_distinct(name,
+                                  na.rm = T),
+            .groups = "drop")
+```
+
+##Results
+```{r}
+FL_hurricanes <- st_filter(data_hurricanes, FL_counties) |> 
+  st_crop(FL_counties)
+```

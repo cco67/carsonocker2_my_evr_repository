@@ -1,0 +1,16 @@
+---
+title: "A Presentation About FL Hurricanes"
+subtitle: "A brief analysis"
+author: "CO"
+institute: "Rosenstiel School of Marine, Atmospheric, and Earth Science"
+format: 
+  revealjs:
+    incremental: true
+    slide number: true
+
+---
+
+## Intro + Objectives
+
+-Hurricanes affect the FL peninsula almost every year
+-Our goal is to identify the county that has been hit the most frequently (2022-2024)
