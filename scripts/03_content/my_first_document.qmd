@@ -1,6 +1,6 @@
 ---
 title: "A Presentaion About FL Hurricanes"
-subtitle: "A bried analysis"
+subtitle: "A brief analysis"
 author: "Carson Ocker"
 institute: "University of Miami"
 format:
@@ -12,10 +12,11 @@ format:
 
 ---
 
-Intro + Objectives
+##Intro + Objectives
 Hurricanes affect the FL peninsula almost every year
 Our goal is to identify the county that has been hit the most frequently (2022-2024)
-Methods
+
+##Methods
 Combine hurricane track data (vector) and county data (vector)
 Count number intersections per county
 Find the most hit county
@@ -26,9 +27,10 @@ library(tidyverse)
 library(here)
 library(sf)
 library(mapview)
+library(EVR628tools)
 ```
 
-You can add options to executable code like this
+
 
 ```{r}
 mapviewOptions(basemaps = "Esri.WorldGrayCanvas")
@@ -41,7 +43,7 @@ FL_counties <- read_sf(here("data/raw/Florida_County_Boundaries_with_FDOT_Distri
          county_fips = first_fips)
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+
 
 ```{r}
 # Find n storms per county
@@ -52,8 +54,39 @@ county_hur <- st_join(FL_counties, data_hurricanes) |>
             .groups = "drop")
 ```
 
+```{r}
+#/ fig-width: 
+FL_hurricanes <-st_filter(data_hurricanes, FL_counties) |>
+  st_crop(FL_counties)
+
+most_hit_county <- county_hur |>
+  filter(n_storms == max(n_storms))
+
+ggplot() +
+  geom_sf(data = county_hur,
+          aes(fill = n_storms)) +
+  geom_sf(data = most_hit_county,
+          color = "red") +
+  geom_sf(data = FL_hurricanes,
+          aes(color = name)) +
+  scale_color_manual(values = palette_UM(7))
+```
+
+
 ##Results
 ```{r}
 FL_hurricanes <- st_filter(data_hurricanes, FL_counties) |> 
   st_crop(FL_counties)
+```
+
+##Final remarks
+```{mermaid}
+flowchart LR
+  A(data_hurricanes) --> C{processing/hurricanes_per_county.R}
+  B(FL counties) --> C
+  C --> D(county_hur.gpkg)
+  C --> E(FL_hurricanes.gpkg)
+  D --> F[slides.qmd
+  Build leaflet in code chunk]
+  E --> F
 ```

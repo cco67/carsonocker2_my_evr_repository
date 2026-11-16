@@ -1,0 +1,92 @@
+---
+title: "A Presentaion About FL Hurricanes"
+subtitle: "A brief analysis"
+author: "Carson Ocker"
+institute: "University of Miami"
+format:
+  pdf:
+    echo: false
+    message: false
+    warning: false
+    
+
+---
+
+##Intro + Objectives
+Hurricanes affect the FL peninsula almost every year
+Our goal is to identify the county that has been hit the most frequently (2022-2024)
+
+##Methods
+Combine hurricane track data (vector) and county data (vector)
+Count number intersections per county
+Find the most hit county
+
+```{r}
+# Load packages
+library(tidyverse)
+library(here)
+library(sf)
+library(mapview)
+library(EVR628tools)
+```
+
+
+
+```{r}
+mapviewOptions(basemaps = "Esri.WorldGrayCanvas")
+# Load data
+data("data_hurricanes")
+FL_counties <- read_sf(here("data/raw/Florida_County_Boundaries_with_FDOT_Districts_-801746881308969010.gpkg")) |> 
+  janitor::clean_names() |> 
+  st_set_geometry("geometry") |> 
+  select(county_name = name,
+         county_fips = first_fips)
+```
+
+
+
+```{r}
+# Find n storms per county
+county_hur <- st_join(FL_counties, data_hurricanes) |> 
+  group_by(county_name, county_fips) |> 
+  summarize(n_storms = n_distinct(name,
+                                  na.rm = T),
+            .groups = "drop")
+```
+
+```{r}
+#/ fig-width: 
+FL_hurricanes <-st_filter(data_hurricanes, FL_counties) |>
+  st_crop(FL_counties)
+
+most_hit_county <- county_hur |>
+  filter(n_storms == max(n_storms))
+
+ggplot() +
+  geom_sf(data = county_hur,
+          aes(fill = n_storms)) +
+  geom_sf(data = most_hit_county,
+          color = "red") +
+  geom_sf(data = FL_hurricanes,
+          aes(color = name)) +
+  scale_color_manual(values = palette_UM(7))
+```
+
+
+##Results
+```{r}
+FL_hurricanes <- st_filter(data_hurricanes, FL_counties) |> 
+  st_crop(FL_counties)
+```
+
+##Final remarks
+```{mermaid}
+flowchart LR
+  A(data_hurricanes) --> C{processing/hurricanes_per_county.R}
+  B(FL counties) --> C
+  C --> D(county_hur.gpkg)
+  C --> E(FL_hurricanes.gpkg)
+  D --> F[slides.qmd
+  Build leaflet in code chunk]
+  E --> F
+```
