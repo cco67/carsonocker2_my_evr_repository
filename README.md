@@ -35,6 +35,12 @@ For each data source, indicate the following:
 - **Source:**
 - **Date of download or access, if relevant:**
 
+### 'data/raw/iho/iho.shp'
+- **Name and location of the file in this repo:**
+- **Title of the dataset:**
+- **Source:**
+- **Date of download or access, if relevant:**
+
 ## Repository structure and contents
 
 - `folder_name`: Description of what it contains
