@@ -18,3 +18,26 @@ grnd_data_gear: A set of bar plots that compares the catch weigth of each specie
 grnd_data_tcatch: A bar plot that compares the total catch weight for every species caught in both the Gulf of Alaska and the Bering Sea/Aleutian Islands to illustrate which species had the highest overall catch in lbs, and
 grnd_data_compare_areas: A set of 2 bar plots that compares the catch weight of each species caught specifically in the Gulf of Alaska with the catch weight of each species caught in the Bering Sea/Aleutian Islands to show which species were more abundant between the two survey areas.
 Each of bar plots generated for grnd_data_gear, grnd_data_tcatch, and grnd_data_compare_areas were saved as separate png files using the ggsave function in the exploratory_data_visualization R script. The groundfish_data_gear.png, groundfish_data_totalcatch.png, and groundfish_data_areas.png files are located in the results/img file inside the repository.
+
+
+# [Comparing the 2025 Groundfish Catch Data by Gear in the Gulf of Alaska and Bering Sea]
+
+A 1-3 setnence description of what this project does goes here.
+
+This project utilizes publicly available data from NOAA and Marineregions.org to compare and contrast the diversity and total amount in lbs of groundfish caught using multiple gear types in two different survey areas. The groundfish catch data was collected in 2025, and the two survey areas were the Gulf of Alaska and the Bering Sea. This project uses R code to create a map that show where the two survey areas are located in relation to each other, and to build multiple bar graphs that visualize the varying groundfish catch data by gear type and survey area.
+
+## Data sources
+
+For each data source, indicate the following:
+
+- **Name and location of the file in this repo:**
+- **Title of the dataset:**
+- **Source:**
+- **Date of download or access, if relevant:**
+
+## Repository structure and contents
+
+- `folder_name`: Description of what it contains
+  - `folder_name/file1.R`: This file reads `data/raw/X.csv`, does Y to it, and exports `Z.rds`
+- `another_folder`: Another description
+  - `another_folder/file2.png` Figure showing relationship between A and B, produced by `path/to/script.R`
