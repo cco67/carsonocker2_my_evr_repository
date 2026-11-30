@@ -36,12 +36,29 @@ For each data source, indicate the following:
 - **Date of download or access, if relevant:**
 
 ### 'data/raw/iho/iho.shp'
-- **Name and location of the file in this repo:**
-- **Title of the dataset:**
-- **Source:**
-- **Date of download or access, if relevant:**
+
+- **Title of the dataset:** Bering Sea
+- **Source:** Marineregions.org https://www.marineregions.org/gazetteer.php?p=details&id=4310
+- **Date of download or access, if relevant:** Nov 12, 2026
+
+### 'data/raw/iho (1)/iho.shp'
+
+- **Title of the dataset:** United States (Alaska) part of the Gulf of Alaska
+- **Source:** Marineregions.org https://marineregions.org/gazetteer.php/gazetteer.php?p=details&id=25503
+- **Date of download or access, if relevant:** Nov 12, 2026
+
+### 'data/raw/car220_gear2025.csv'
+
+- **Title of the dataset:** 2025 Bering Sea Aleutian Islands and Gulf of Alaska Report by Gear Type
+- **Source:** NOAA Fisheries | Fisheries Catch and Landings Reports in Alaska BSAI/GOA Groundfish Combined Groundfish by Gear 2025 https://www.fisheries.noaa.gov/alaska/commercial-fishing/fisheries-catch-and-landings-reports-alaska
+- **Date of download or access, if relevant:** Oct 1, 2026
 
 ## Repository structure and contents
+
+- `folder_name`: Description of what it contains
+  - `folder_name/file1.R`: This file reads `data/raw/X.csv`, does Y to it, and exports `Z.rds`
+- `another_folder`: Another description
+  - `another_folder/file2.png` Figure showing relationship between A and B, produced by `path/to/script.R`
 
 - `folder_name`: Description of what it contains
   - `folder_name/file1.R`: This file reads `data/raw/X.csv`, does Y to it, and exports `Z.rds`
