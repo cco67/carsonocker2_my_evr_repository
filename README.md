@@ -59,8 +59,29 @@ For each data source, indicate the following:
   - `folder_name/file1.R`: This file reads `data/raw/X.csv`, does Y to it, and exports `Z.rds`
 - `another_folder`: Another description
   - `another_folder/file2.png` Figure showing relationship between A and B, produced by `path/to/script.R`
+ 
+- `data`: Contains the raw, processed, and output data:
+  - `data/raw/WCPFC_G_PUBLIC_BY_YR_MON_2.csv`: Raw catch and effort data
+  - `data/processed/clean_tuna_data.rds`: Clean catch and effort data
+  - `data/processed/tuna_output.rds`: Catch and effort data within Mexico's EEZ
+- `scripts`: Contains all R scripts used in this project
+  - `scripts/01_processing/clean_data.R`: This file reads `data/raw/WCPFC_G_PUBLIC_BY_YR_MON_2.csv`, standardizes column names, and exports `clean_tuna_data.rds`
+  - `scripts/02_analyses/extract_data.R`: This file reads `clean_tuna_data.rds` and `mexico_eez.gpkg`, performs a spatial filter, and exports `tuna_output.rds`
+  - `scripts/03_content/build_map.R`: This file reads `tuna_output.rds` and `mexico_eez.gpkg`, builds a map exported in `results/img/map.png`
+- `results`: Contains all output
+  - `results/img/map.png` Map of total catch by grid cell, produced by `scripts/03_content/build_map.R`
 
-- `folder_name`: Description of what it contains
-  - `folder_name/file1.R`: This file reads `data/raw/X.csv`, does Y to it, and exports `Z.rds`
-- `another_folder`: Another description
-  - `another_folder/file2.png` Figure showing relationship between A and B, produced by `path/to/script.R`
+- `data`: Folder that contains the raw, processed, and output data folders
+  - `data/raw/iho/iho.shp`: Raw map data for the Bering Sea
+  - `data/raw/iho (1)/iho.shp`: Raw map data for the Gulf of Alaska
+  - `data/raw/iho/car220_gear2025.cv`: Raw groundfish catch data by gear type in the Bering Sea and Gulf of Alaska in 2025
+  - `data/processed/groundfish_processed_data.rds`: Rds file that shows the processed groundfish catch data by gear type in the Bering Sea and Gulf of Alaska in 2025
+- `scripts`: Folder that contains every R script used to create the map and bar graphs
+  - `scripts/01_processing/data_processing.R`: This file reads `data/raw/carr220_gear2025.csv`, adds a column that converts the catch of groundfish from metric tons to lbs, and exports `data/processed/groundfish_processed_data.rds`
+  - `scripts/03_content/exploratory_data_visualization.R`: This file reads `data/processed/groundfish_processed_data.rds`, builds multiple bar plots, and exports the bar plots to `results/img/groundfish_data_gear.png`, `results/img/groundfish_data_totalcatch.png`, and `results/img/groundfish_data_area.png`
+  - `scripts/03_content/spatial_data_visualization.R`: This file reads `data/raw/iho/iho.shp` and `data/raw/iho (1)/iho.shp`, builds a map, and exports the map as `results/img/AlaskaMap.png`
+- `results`: Folder that contains the outputs of all the R scripts
+  - `results/img/AlaskaMap.png` Map of the two groundfish survey areas, produced by `scripts/03_content/spatial_data_visualization.R`
+  - `results/img/groundfish_data_area.png` Set of bar plots comparing the catch in ibs of every species of groundfish caught in the Gulf of Alaska with the catch in ibs of every species of groundfish caught in the Bering Sea, produced by `scripts/03_content/exploratory_data_visualization.R`
+  - `results/img/groundfish_data_gear.png` Set of bar plots comparing catch in ibs of every species of groundfish caught with each of the 5 gear types, produced by `scripts/03_content/exploratory_data_visualization.R`
+  - `results/img/groundfish_data_totalcatch.png` Bar plot comparing the total catch in ibs of every species of groundfish, produced by `scripts/03_content/exploratory_data_visualization.R`
