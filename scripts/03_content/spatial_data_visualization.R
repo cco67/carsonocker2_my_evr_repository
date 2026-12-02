@@ -25,9 +25,9 @@ library(terra)
 library(maps)
 
 ## Load data -------------------------------------------------------------------
-BerSea <-read_sf("data/raw/iho/iho.shp") #Shapefile data showing the area of the ocean
+BerSea <-read_sf("data/raw/iho (2)/iho.shp") #Shapefile data showing the area of the ocean
 #encompassing the Bering Sea
-GoA <-read_sf("data/raw/iho (1)/iho.shp") #Shapefile data showing the area of the ocean
+GoA <-read_sf("data/raw/eez_iho/eez_iho.shp") #Shapefile data showing the area of the ocean
 #encompassing the Gulf of Alaska
 coast <-ne_countries(country = c("United States of America", "Canada")) #Map data showing
 #the relative location of the US and Canadian Coastlines
