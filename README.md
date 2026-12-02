@@ -4,13 +4,13 @@ This project utilizes publicly available data from NOAA and Marineregions.org to
 
 ## Data sources
 
-### `data/raw/iho/iho.shp`
+### `data/raw/iho (2)/iho.shp`
 
 - **Title of the dataset:** Bering Sea
 - **Source:** Marineregions.org https://www.marineregions.org/gazetteer.php?p=details&id=4310
 - **Date of download or access, if relevant:** Nov 12, 2026
 
-### `data/raw/iho (1)/iho.shp`
+### `data/raw/eez_iho/eez_iho.shp`
 
 - **Title of the dataset:** United States (Alaska) part of the Gulf of Alaska
 - **Source:** Marineregions.org https://marineregions.org/gazetteer.php/gazetteer.php?p=details&id=25503
