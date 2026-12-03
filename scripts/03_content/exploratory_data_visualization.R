@@ -38,6 +38,7 @@ grnd_data_gear
 #species had the highest overall catch
 grnd_data_tcatch <- ggplot(grnd_data_pr, aes(x = species, y = metric_tons, fill = gear)) +
   geom_col() +
+  coord_flip() +
   labs(x = "species", y = "catch in lbs", fill = "gear type",
   title = "Total Catch of Each Groundfish Species",
   caption = "Data provided by National Marine Fisheires Service 2025")
