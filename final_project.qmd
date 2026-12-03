@@ -2,12 +2,6 @@
 title: "Comparing the 2025 Groundfish Catch by Gear in the Gulf of Alaska and Bering Sea"
 subtitle: "EVR 628 — Introduction to Environmental Data Science"
 author: "Carson Ocker"
-format:
-  pdf:
-    documentclass: article
-    geometry: margin=1in
-bibliography: references.bib
-author: "Carson Ocker"
 format: html
 editor: visual
 ---
@@ -35,7 +29,12 @@ groundfish_data <- read_csv( file = "data/raw/car220_gear2025.csv", skip = 25) |
   clean_names() |>
   mutate(catch_in_lb = metric_tons*2204.62)
 
+grnd_data_pr <- read_rds("data/processed/groundfish_processed_data.rds")
 
+BerSea <-read_sf("data/raw/iho (2)/iho.shp") #Shapefile data showing the area of the ocean
+#encompassing the Bering Sea
+GoA <-read_sf("data/raw/eez_iho/eez_iho.shp") #Shapefile data showing the area of the ocean
+#encompassing the Gulf of Alaska
 coast <-ne_countries(country = c("United States of America", "Canada")) #Map data showing
 #the relative location of the US and Canadian Coastlines
 
@@ -47,48 +46,29 @@ coast <-ne_countries(country = c("United States of America", "Canada")) #Map dat
 
 
 
-##Objectives
+
+## Objectives
+The objective of my project is to analyze which types of fishing gear are most effective at capturing groundfish species. My report aims to answer the following
+
+## Data Sources
 
 
-##Data Sources
+## Data Processing
 
 
-##Data Processing
-
-
-##Results
-
-
-
-
-```{r}
-grnd_data_pr <- read_rds("data/processed/groundfish_processed_data.rds")
-```
+## Results
 
 
 
-```{r}
-AlaskaMap <-ggplot() +
-  geom_sf(data = BerSea, fill = "gray", linewidth = 0.25, color = "black") +
-  geom_sf(data = GoA, fill = "green", linewidth = 0.25, color = "black") +
-  geom_sf(data = coast, fill = "blue") +
-  geom_sf_text(data = GoA,   label = "Gulf of Alaska", size = 1) + #Labeling the Gulf of Alaska survey Area
-  geom_sf_text(data = BerSea,   label = "Bering Sea", size = 1) + #Labeling the Bering Sea survey Area
-  annotation_north_arrow(location = "tl") + #Creating a North Arrow to show the orientation of the map
-  annotation_scale(location = "bl") + #Creating a scale bare to show the relative distances on the map 
 
-  scale_x_continuous(expand = c(0, 0)) + #Trimming white space on the x axis
-  scale_y_continuous(expand = c(0, 0)) + #Trimming white space on the y axis
- theme_bw() + 
-   labs(fill = "Area Surveyed",
-       x = "Longitude",
-       y = "Latitude",
-       title = "Areas Surveyed During NOAA Fisheries Catch and Landings Report 2025",
-       subtitle = "Alaska Groundfish by Gear Survey in Bering Sea and Gulf of Alaska",
-       caption = "Data sources: NOAA Fisheries, Marineregions.org")
-```
+![](results/img/AlaskaMap.png)
 
-##References
+![](results/img/groundfish_data_gear.png)
+
+
+
+## References
+
 NOAA Fisheries. (2026). Fisheries catch and landings reports in Alaska. NOAA. https://www.fisheries.noaa.gov/alaska/commercial-fishing/fisheries-catch-and-landings-reports-alaska
 
 VLIZ. (2017, March 13). Bering Sea (IHO Sea area). Marine Regions. https://www.marineregions.org/gazetteer.php?p=details&id=4310
