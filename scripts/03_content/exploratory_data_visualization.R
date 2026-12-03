@@ -52,6 +52,7 @@ grnd_data_tcatch
 
 grnd_data_compare_areas <- ggplot(grnd_data_pr, aes (x= species, y =metric_tons, fill = gear)) +
   geom_col() +
+  coord_flip() +
   facet_wrap(~fmp_area,
              scales = "free") +
   labs(x = "species", y = "catch in lbs", fill = "gear type",
