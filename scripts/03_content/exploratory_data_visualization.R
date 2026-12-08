@@ -57,7 +57,7 @@ grnd_data_compare_areas <- ggplot(grnd_data_pr, aes (x= species, y =metric_tons,
   facet_wrap(~fmp_area,
              scales = "free") +
   labs(x = "species", y = "catch in lbs", fill = "gear type",
-  title = "Comparing Groundfish Catch Between the Gulf of Alaska and Bering Sea",
+  title = "Comparing Groundfish Catch Between GoA and BSAI",
   caption = "Data provided by National Marine Fisheires Service 2025")
   
 
