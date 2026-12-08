@@ -87,7 +87,7 @@ The non-pelagic trawl gear caught was the only gear type that captured all 28 sp
 
 ![](results/img/groundfish_data_area.png)
 
-Figure 3: Pair of bar plots comparing the total catch (lbs) of every species of groundfish caught in the Gulf of Alaska with the total catch of every species of groundfish caught in the Bering Sea. The x-axis is the list of every species group that was captured in the survey area, and the y-axis shows the total catch (lbs) for each species within that survey area. The colored sections of each bar visualizes the proportion of the total catch that was caught with a specific type of gear. Orange-red (HAL) represents hook-and-line gear, yellowish-brown (JIG) is jig gear, green (NPT) is non-pelagic trawl gear, blue (POT) is pot gear, purple (PTR) is pelagic trawl gear.
+Figure 3: Pair of bar plots comparing the total catch (lbs) of every groundfish species caught in the Gulf of Alaska with the total catch of every groundfish species caught in the Bering Sea. The x-axis is the list of every species group that was captured in the survey area, and the y-axis shows the total catch (lbs) for each species within that survey area. The colored sections of each bar visualizes the proportion of the total catch that was caught with a specific type of gear. Orange-red (HAL) represents hook-and-line gear, yellowish-brown (JIG) is jig gear, green (NPT) is non-pelagic trawl gear, blue (POT) is pot gear, purple (PTR) is pelagic trawl gear.
 
 ![](results/img/groundfish_data_gear.png)
 
