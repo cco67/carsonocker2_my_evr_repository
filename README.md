@@ -40,3 +40,6 @@ This project utilizes publicly available data from NOAA and Marineregions.org to
   - `results/img/groundfish_data_totalcatch.png` Bar plot comparing the total catch in ibs of every species of groundfish, produced by `scripts/03_content/exploratory_data_visualization.R`
 - `.gitignore`: Contains a list of files that are currently not being tracked by Git to stay untracked
 - `.carsonocker2_my_evr_repository.Rproj`: Shortcut to add R scripts to the repository
+- `final_project.html`: Html file of my final project
+- `final_project.qmd`: Quarto markdown file showing the code and text used to generate the html file of the final project
+- `https://github.com/cco67/carsonocker2_my_evr_repository/blob/f980db1f3d854002df110d52032d26f40ddbe23c/final_project.html`: Link to rendered html file of final project
